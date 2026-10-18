@@ -1,6 +1,7 @@
 # qzt
 
 A tiny command-line task manager written in C++17. Tasks are stored in a plain text file, so they persist between runs.
+This project is part of my c++ learning journey.
 
 ## Features
 
