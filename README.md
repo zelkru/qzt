@@ -1,54 +1,44 @@
 # qzt
 
-A tiny command-line task manager written in C++17. Tasks are stored in a plain text file, so they persist between runs.
-This project is part of my c++ learning journey.
-
-## Features
-
-- Add, complete, delete and list tasks from an interactive prompt
-- Automatic saving to `tasks.txt` after every change
-- Single source file, no dependencies beyond the standard library
+Command-line task manager in C++17. Tasks persist in a plain text file.
 
 ## Build
 
-With any C++17 compiler:
-
-```
-g++ -std=c++17 -o todo main.cpp
-```
-
-Or with CMake:
-
-```
+```sh
 cmake -B build
-cmake --build build
+cmake --build build      # produces the qzt binary under build/
+```
+
+Or directly:
+
+```sh
+g++ -std=c++17 -o qzt main.cpp
 ```
 
 ## Usage
 
-Run the program and type commands at the `>` prompt:
+Run `qzt` and type commands at the `>` prompt. Program messages are in Spanish.
 
-```
-add <text>   add a new task
-done <n>     mark task n as done
-del <n>      delete task n
-list         show all tasks
-quit         exit
-```
-
-Example session:
+| Command | Action |
+|---|---|
+| `add <text>` | add a task |
+| `done <n>` | mark task `n` as done |
+| `del <n>` | delete task `n` |
+| `list` | show all tasks |
+| `quit` | exit |
 
 ```
 > add buy bread
 1. [ ] buy bread
-> add study C++
-1. [ ] buy bread
-2. [ ] study C++
 > done 1
 1. [x] buy bread
-2. [ ] study C++
 ```
 
-## Storage format
+## Storage
 
-Each line in `tasks.txt` is a `0` or `1` (done flag), a space, then the task text.
+`tasks.txt` in the current working directory, saved after every change. Each line is a done flag
+(`0` or `1`), a space, then the task text.
+
+## License
+
+[MIT](LICENSE)
